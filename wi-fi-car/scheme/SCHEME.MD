@@ -62,7 +62,7 @@
 ### Комплектующие
 
 **Моторы**
-- 25mm Metal Gear Motor NFP-GM25-370-EN × 2 — 34:1, 175rpm, 12V DC
+- 25mm Metal Gear Motor NFP-GM25-370-EN × 2 — 45:1, 130rpm, 12V DC
   ([nfpshop](https://nfpshop.com/product/25mm-metal-gear-motor-model-nfp-jga25-370-en))
 
 ![Мотор](motor-photo.jpg)
