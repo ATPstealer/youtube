@@ -183,6 +183,18 @@ class CarController:
         time.sleep(duration)
         self.stop()
 
+    def raw_pwm(self, left, right, duration):
+        """Raw PWM (-100..100) on each motor, no sync, for `duration` s. stop() or a new move cancels it."""
+        logging.info(f"Raw PWM L={left} R={right} for {duration}s")
+        with self._lock:
+            self._stop_loop()
+            self.driver.reset_encoders()
+            self._loop_stop.clear()
+            self._loop_thread = threading.Thread(
+                target=self._raw_loop, args=(left, right, duration), daemon=True
+            )
+            self._loop_thread.start()
+
     def set_trim(self, trim):
         """Sets and saves the trim (%). Applies immediately, also while driving."""
         self.trim = max(-self.max_trim, min(self.max_trim, float(trim)))
@@ -239,6 +251,13 @@ class CarController:
         self.distance_error = 0.0
         self.sync_state = 'idle'
         self.driver.stop()
+
+    def _raw_loop(self, left, right, duration):
+        self.sync_state = 'raw'
+        self.current_l_pwm, self.current_r_pwm = float(left), float(right)
+        self.driver.set_pwm(left, right)
+        self._loop_stop.wait(duration)
+        self._halt()
 
     def _trim_factors(self):
         k = self.trim / 200.0
