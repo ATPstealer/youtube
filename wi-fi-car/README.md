@@ -25,7 +25,7 @@ python3 app.py                      # http://<ip-pi>:5000
 
 | Файл | Что |
 |---|---|
-| `app.py` | Flask: страница, видеопоток, API (`/control`, `/trim`, `/status`, `/logs`), тестовые режимы |
+| `app.py` | Flask: страница, видеопоток, API (`/control`, `/pwm`, `/trim`, `/status`, `/logs`), тестовые режимы |
 | `motor_driver.py` | Низкий уровень: GPIO, ШИМ, счёт тиков энкодеров |
 | `car_controller.py` | Езда прямо: калибровка + синхронизация колёс по энкодерам |
 | `camera_driver.py` | Камера → JPEG. GStreamer, иначе `rpicam-vid`, иначе заглушка «MOCK CAMERA» |

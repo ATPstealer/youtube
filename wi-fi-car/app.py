@@ -105,6 +105,16 @@ def control():
         
     return jsonify({'status': 'ok'})
 
+@app.route('/pwm', methods=['POST'])
+def raw_pwm():
+    """Raw PWM on the motors, no sync: {left, right, duration}. right defaults to left."""
+    data = request.get_json()
+    left = max(-100.0, min(100.0, float(data.get('left', 0))))
+    right = max(-100.0, min(100.0, float(data.get('right', left))))
+    duration = max(0.0, min(30.0, float(data.get('duration', 1))))
+    controller.raw_pwm(left, right, duration)
+    return jsonify({'status': 'ok'})
+
 @app.route('/trim', methods=['POST'])
 def set_trim():
     """Sets the straight-line trim (%) and saves it."""
